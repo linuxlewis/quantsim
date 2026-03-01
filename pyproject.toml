@@ -1,0 +1,49 @@
+[project]
+name = "quantsim"
+version = "0.1.0"
+description = "Quantitative simulation engine for prediction markets. Agent-friendly CLI."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "Sam Bolgert" }]
+keywords = ["prediction-markets", "kalshi", "polymarket", "monte-carlo", "simulation", "quantitative-finance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Office/Business :: Financial",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "typer>=0.15",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "httpx>=0.28",
+    "rich>=13.0",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+]
+
+[project.scripts]
+quantsim = "quantsim.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quantsim"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
